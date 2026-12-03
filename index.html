@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astro Lele - Budidaya, Jual Beli Lele &amp; Bibit Unggul</title>
+    <meta name="theme-color" content="#03040f">
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;0,800;0,900;1,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased intro-aktif">
+
+    <!-- Definisi gambar lele astronot -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="lele-astro" viewBox="0 0 160 100">
+            <path class="ekor" d="M62 50 L8 26 Q22 50 8 74 Z" fill="#6366f1"/>
+            <path d="M40 50 C60 24 100 20 130 32 C150 40 150 62 130 70 C100 80 62 72 40 50Z" fill="#818cf8"/>
+            <path d="M78 29 L96 14 L108 27Z" fill="#6366f1"/>
+            <circle cx="128" cy="49" r="25" fill="rgba(165,243,252,.18)" stroke="#a5f3fc" stroke-width="3"/>
+            <circle cx="134" cy="44" r="4.5" fill="#fff"/><circle cx="135.5" cy="44" r="2.2" fill="#0f172a"/>
+            <path d="M144 56 q14 4 14 22 M138 61 q4 14 -4 27 M146 51 q12 -6 12 -22" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+        </symbol>
+    </svg>
+
+    <!-- Intro Animasi Logo -->
+    <div id="intro">
+        <div class="intro-orbit">
+            <div class="cincin"></div>
+            <div class="cincin dua"></div>
+            <div class="cincin lele"><svg viewBox="0 0 160 100"><use href="#lele-astro"/></svg></div>
+            <img id="intro-logo" src="logo-astro-lele.png" alt="Astro Lele Logo">
+        </div>
+        <div class="intro-nama">ASTRO<b>LELE</b></div>
+        <div class="intro-bar"><i></i></div>
+        <!-- Lele mangap: menelan layar sebelum masuk dashboard -->
+        <div id="lele-makan" aria-hidden="true">
+            <svg viewBox="0 0 400 320">
+                <defs>
+                    <radialGradient id="kulit" cx="50%" cy="30%" r="75%">
+                        <stop offset="0" stop-color="#8b93f8"/><stop offset=".6" stop-color="#4338ca"/><stop offset="1" stop-color="#1e1b4b"/>
+                    </radialGradient>
+                </defs>
+                <g fill="none" stroke="#e9cb8a" stroke-width="5" stroke-linecap="round">
+                    <path class="kumis kiri" d="M105 170 C60 150 35 165 6 120"/>
+                    <path class="kumis kiri" d="M108 195 C70 200 45 235 14 232"/>
+                    <path class="kumis kanan" d="M295 170 C340 150 365 165 394 120"/>
+                    <path class="kumis kanan" d="M292 195 C330 200 355 235 386 232"/>
+                </g>
+                <path d="M92 150 L30 205 L108 215Z M308 150 L370 205 L292 215Z" fill="#4f46e5"/>
+                <path d="M175 55 L200 8 L225 55Z" fill="#4f46e5"/>
+                <ellipse cx="200" cy="170" rx="128" ry="125" fill="url(#kulit)"/>
+                <g class="mata">
+                    <circle cx="130" cy="112" r="20" fill="#fff"/><circle cx="134" cy="115" r="10" fill="#0b0b1e"/><circle cx="138" cy="110" r="3.5" fill="#fff"/>
+                    <circle cx="270" cy="112" r="20" fill="#fff"/><circle cx="266" cy="115" r="10" fill="#0b0b1e"/><circle cx="270" cy="110" r="3.5" fill="#fff"/>
+                </g>
+                <g class="mulut">
+                    <ellipse cx="200" cy="205" rx="95" ry="72" fill="#01020a" stroke="#f9a8d4" stroke-width="11"/>
+                    <path class="lidah" d="M155 258 Q200 215 245 258 Q200 280 155 258Z" fill="#be185d"/>
+                </g>
+            </svg>
+            <b>HAP!</b>
+        </div>
+        <button id="intro-lewati" type="button">Lewati</button>
+    </div>
+    <noscript><style>#intro { display: none; } body.intro-aktif { overflow: auto; }</style></noscript>
+
+    <!-- Latar Angkasa -->
+    <canvas id="langit" aria-hidden="true"></canvas>
+    <div class="nebula" aria-hidden="true"></div>
+    <svg class="lele-terbang" viewBox="0 0 160 100" aria-hidden="true"><use href="#lele-astro"/></svg>
+
+    <div id="progres" aria-hidden="true"></div>
+
+    <!-- Menu bawah khusus HP -->
+    <div id="dok">
+        <a href="#katalog"><i class="fa-solid fa-fish"></i>Katalog</a>
+        <a href="#galeri"><i class="fa-solid fa-photo-film"></i>Galeri</a>
+        <a href="#kalkulator"><i class="fa-solid fa-calculator"></i>Hitung</a>
+        <a href="#keunggulan"><i class="fa-solid fa-star"></i>Unggul</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="glass-nav fixed w-full z-40 border-b border-slate-800 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="flex items-center gap-3">
+                    <img id="nav-logo" src="logo-astro-lele.png" alt="Astro Lele Logo" class="w-10 h-10 rounded-full object-cover border border-amber-500/30 bg-slate-900">
+                    <span class="font-extrabold text-xl tracking-tight text-white">ASTRO<span class="text-amber-400">LELE</span></span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-300">
+                    <a href="#katalog" class="hover:text-amber-400 transition">Katalog &amp; Harga</a>
+                    <a href="#galeri" class="hover:text-amber-400 transition">Foto &amp; Video Kolam</a>
+                    <a href="#kalkulator" class="hover:text-amber-400 transition">Kalkulator Tebar</a>
+                    <a href="#keunggulan" class="hover:text-amber-400 transition">Keunggulan</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="orderDirectWA('Halo Astro Lele, saya mau tanya stok lele &amp; bibit hari ini.')" 
+                        class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 border border-emerald-500/20">
+                        <i class="fa-brands fa-whatsapp text-base text-white"></i>
+                        <span class="hidden sm:inline">Pesan Cepat</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2 text-sm font-semibold">
+            <a href="#katalog" class="block py-2 text-slate-300 hover:text-amber-400">Katalog &amp; Harga</a>
+            <a href="#galeri" class="block py-2 text-slate-300 hover:text-amber-400">Foto &amp; Video Kolam</a>
+            <a href="#kalkulator" class="block py-2 text-slate-300 hover:text-amber-400">Kalkulator Tebar</a>
+            <a href="#keunggulan" class="block py-2 text-slate-300 hover:text-amber-400">Keunggulan</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-28 pb-16 md:pt-36 md:pb-24 kosmis-bg bintang relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-950 pointer-events-none"></div>
+        <div class="planet" aria-hidden="true"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="hero-teks">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold mb-5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        Stok Segar &amp; Bibit Siap Tebar
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl lg:text-[2.75rem] font-extrabold leading-tight mb-5 text-white">
+                        Pusat Jual Beli <span class="text-amber-400">Lele Konsumsi</span> &amp; <span class="text-teal-300">Bibit Unggul</span>
+                    </h1>
+                    <p class="text-slate-300 text-base sm:text-lg mb-8 leading-relaxed">
+                        Suplai harian lele segar Rp 25.000/kg untuk pecel lele &amp; konsumsi rumahan, serta bibit lele sehat mulai Rp 30.000 per 100 ekor.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="#katalog" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl transition shadow-lg shadow-amber-500/20">
+                            Lihat Daftar Harga
+                        </a>
+                        <button onclick="openHeroVideo()" 
+                            class="bg-white/10 hover:bg-white/20 border border-white/10 text-white font-semibold px-6 py-3.5 rounded-xl transition flex items-center gap-2.5">
+                            <i class="fa-solid fa-play text-amber-400"></i>
+                            Video Vibe Kolam
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Media Card -->
+                <div class="relative orbit-wrap">
+                    <div class="rounded-2xl overflow-hidden border-2 border-slate-800 shadow-2xl bg-slate-900 aspect-video relative group cursor-pointer"
+                         onclick="openHeroVideo()">
+                        <img id="hero-thumb-img" src="suasana.jpg" 
+                             onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&amp;fit=crop&amp;w=900&amp;q=80'"
+                             alt="Kolam Budidaya Lele" 
+                             class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent flex flex-col justify-end p-5">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-amber-400 font-semibold uppercase tracking-wider">Preview Video Vibe</p>
+                                    <p class="font-bold text-white text-sm sm:text-base">Suasana Kolam &amp; Vibe Astro Lele</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-lg group-hover:scale-110 transition shrink-0">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div><span>Lele Segar Rp 25.000/kg</span><b>✦</b><span>Bibit 5-6 cm Rp 30.000</span><b>✦</b><span>Bibit 6-8 cm Rp 35.000</span><b>✦</b><span>Buka 06.00 - 21.00 WIB</span><b>✦</b><span>Lele Segar Rp 25.000/kg</span><b>✦</b><span>Bibit 5-6 cm Rp 30.000</span><b>✦</b><span>Bibit 6-8 cm Rp 35.000</span><b>✦</b><span>Buka 06.00 - 21.00 WIB</span><b>✦</b><span>Lele Segar Rp 25.000/kg</span><b>✦</b><span>Bibit 5-6 cm Rp 30.000</span><b>✦</b><span>Bibit 6-8 cm Rp 35.000</span><b>✦</b><span>Buka 06.00 - 21.00 WIB</span><b>✦</b><span>Lele Segar Rp 25.000/kg</span><b>✦</b><span>Bibit 5-6 cm Rp 30.000</span><b>✦</b><span>Bibit 6-8 cm Rp 35.000</span><b>✦</b><span>Buka 06.00 - 21.00 WIB</span><b>✦</b></div></div>
+
+    <!-- Katalog Produk -->
+    <section id="katalog" class="py-16 md:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <span class="text-amber-400 font-bold text-sm uppercase tracking-wider">Katalog Produk</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Pilih Lele Konsumsi atau Bibit</h2>
+            </div>
+
+            <div class="inline-flex bg-slate-900 p-1 rounded-xl self-start border border-slate-800">
+                <button onclick="filterProduk('semua')" id="btn-semua" class="filter-btn active px-4 py-2 rounded-lg text-sm font-bold bg-slate-800 text-white shadow-sm transition">Semua</button>
+                <button onclick="filterProduk('konsumsi')" id="btn-konsumsi" class="filter-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition">Lele Konsumsi</button>
+                <button onclick="filterProduk('bibit')" id="btn-bibit" class="filter-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-400 hover:text-white transition">Bibit Lele</button>
+            </div>
+        </div>
+
+        <div id="produk-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Galeri Foto & Video -->
+    <section id="galeri" class="py-16 md:py-24 bg-slate-900/50 border-y border-slate-900 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-amber-400 font-bold text-sm uppercase tracking-wider">Dokumentasi Real</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Galeri 3 Video Vibe &amp; 3 Foto</h2>
+                    <p class="text-slate-400 text-sm mt-2">Klik foto atau video untuk memperbesar tampilan.</p>
+                </div>
+
+                <div class="inline-flex bg-slate-950 p-1 rounded-xl self-start border border-slate-800">
+                    <button onclick="filterGaleri('semua')" id="gal-semua" class="gal-btn px-4 py-2 rounded-lg text-sm font-bold bg-amber-500 text-slate-950 transition">Semua (6)</button>
+                    <button onclick="filterGaleri('video')" id="gal-video" class="gal-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-300 hover:text-white transition">Video Vibe (3)</button>
+                    <button onclick="filterGaleri('foto')" id="gal-foto" class="gal-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-300 hover:text-white transition">Foto (3)</button>
+                </div>
+            </div>
+
+            <div id="galeri-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Kalkulator Kebutuhan & Estimasi Harga -->
+    <section id="kalkulator" class="py-16 md:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl shadow-sm p-6 sm:p-10">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="text-amber-400 font-bold text-sm uppercase tracking-wider">Simulasi Order</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1 mb-3">Hitung Estimasi Belanja &amp; Tebar Kolam</h2>
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        Pilih produk (lele konsumsi per kg atau bibit per 100 ekor), masukkan jumlah order, dan langsung kirim detail pesanan ke WhatsApp.
+                    </p>
+
+                    <div class="space-y-4 text-slate-200">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 mb-1.5">Pilih Jenis Produk</label>
+                            <select id="calc-produk" onchange="hitungEstimasi()" class="w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 text-sm font-semibold text-white focus:outline-none focus:border-amber-400">
+                                <option value="25000|kg|1|Lele Konsumsi Segar (Isi 7-9 ekor/kg)">Lele Konsumsi Segar - Rp 25.000 / kg</option>
+                                <option value="30000|paket (100 ekor)|100|Bibit Lele Ukuran 5 - 6 cm">Bibit Lele Ukuran 5 - 6 cm - Rp 30.000 / 100 ekor</option>
+                                <option value="35000|paket (100 ekor)|100|Bibit Lele Ukuran 6 - 8 cm">Bibit Lele Ukuran 6 - 8 cm - Rp 35.000 / 100 ekor</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-300 mb-1.5">Jumlah Order (<span id="calc-satuan-label">kg</span>)</label>
+                            <input type="number" id="calc-jumlah" value="5" min="1" oninput="hitungEstimasi()" 
+                                   class="w-full rounded-xl bg-slate-950 border border-slate-800 px-4 py-3 text-sm font-bold text-white focus:outline-none focus:border-amber-400">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Estimasi Total Harga</p>
+                    <div id="calc-total" class="text-3xl sm:text-4xl font-extrabold text-white mb-4">Rp 125.000</div>
+                    
+                    <div id="calc-info-kolam" class="bg-slate-900/80 rounded-xl p-4 text-xs text-slate-300 space-y-1.5 mb-6 border border-slate-800"></div>
+
+                    <button onclick="kirimOrderKalkulator()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg text-white"></i>
+                        Pesan Estimasi Ini via WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section id="keunggulan" class="pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid sm:grid-cols-3 gap-6">
+            <div class="bg-slate-900/40 p-6 rounded-2xl border border-slate-900">
+                <div class="w-11 h-11 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center mb-4 border border-amber-400/20">
+                    <i class="fa-solid fa-droplet text-lg"></i>
+                </div>
+                <h3 class="font-bold text-lg text-white mb-2">Air Terjaga &amp; 1 Minggu Sekali Ganti Air</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Sirkulasi air kolam rutin dikontrol sehingga daging lele lebih kesat, gurih, dan bebas bau lumpur.</p>
+            </div>
+            <div class="bg-slate-900/40 p-6 rounded-2xl border border-slate-900">
+                <div class="w-11 h-11 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center mb-4 border border-amber-400/20">
+                    <i class="fa-solid fa-ruler-combined text-lg"></i>
+                </div>
+                <h3 class="font-bold text-lg text-white mb-2">Ukuran Seragam 5-6 &amp; 6-8 cm</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Bibit ukuran 5-6 cm dan 6-8 cm dijaga keseragamannya agar pertumbuhan rapi saat tebar kolam.</p>
+            </div>
+            <div class="bg-slate-900/40 p-6 rounded-2xl border border-slate-900">
+                <div class="w-11 h-11 rounded-xl bg-amber-400/10 text-amber-400 flex items-center justify-center mb-4 border border-amber-400/20">
+                    <i class="fa-solid fa-truck-fast text-lg"></i>
+                </div>
+                <h3 class="font-bold text-lg text-white mb-2">Pengiriman Oksigen Aman</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Bibit dikemas plastik double dengan oksigen murni, dan lele konsumsi dikirim dalam kondisi hidup segar sampai lokasi.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-12 border-t border-slate-900 text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <img id="footer-logo" src="logo-astro-lele.png" alt="Astro Lele Logo" class="w-10 h-10 rounded-full object-cover border border-amber-500/20 bg-slate-900">
+                <div>
+                    <div class="flex items-center gap-2 text-white font-extrabold text-lg">
+                        <span>ASTRO<span class="text-amber-400">LELE</span></span>
+                    </div>
+                    <p class="text-xs text-slate-500">Budidaya Lele Konsumsi &amp; Pembibitan Unggul — Bekasi.</p>
+                </div>
+            </div>
+            <div class="text-xs text-center sm:text-right">
+                <p>Buka Setiap Hari: 06.00 - 21.00 WIB</p>
+                <p class="mt-1"><a href="https://wa.me/6285716899601" target="_blank" rel="noopener" class="text-amber-400"><i class="fa-brands fa-whatsapp"></i> +62 857-1689-9601</a></p>
+                <p class="mt-1">Pemilik: <b class="text-amber-400">Jani T.P</b></p>
+                <p class="mt-1 text-slate-500">&copy; 2026 Astro Lele. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Lightbox Foto & Video -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-800">
+                <h3 id="lightbox-title" class="text-white font-bold text-sm sm:text-base truncate pr-4">Preview Media</h3>
+                <button onclick="closeLightbox()" class="text-slate-400 hover:text-white w-8 h-8 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="lightbox-content" class="bg-black flex items-center justify-center max-h-[75vh]"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Animasi tampilan (terpisah dari fungsi toko) -->
+    <script src="efek.js"></script>
+</body>
+</html>
