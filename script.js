@@ -7,6 +7,9 @@ const FILE_MEDIA = {
     // Simpan file logo lu di folder yang sama dengan nama ini (atau ganti namanya di bawah)
     logoAstroLele: "logo-astro-lele.png",
 
+    // File aplikasi Android (.apk)
+    fileApk: "app-release.apk",
+
     // Video & Foto Sampul Utama (Hero)
     videoUtama: "vibe-1.mp4",
     fotoSampulUtama: "suasana.jpg",
@@ -50,6 +53,9 @@ applyLogoFallback(document.getElementById('nav-logo'));
 applyLogoFallback(document.getElementById('footer-logo'));
 applyLogoFallback(document.getElementById('intro-logo'));
 document.getElementById('hero-thumb-img').src = FILE_MEDIA.fotoSampulUtama;
+
+const linkApk = document.getElementById('link-download-apk');
+if (linkApk) linkApk.href = FILE_MEDIA.fileApk;
 
 function openHeroVideo() {
     openLightbox('video', FILE_MEDIA.videoUtama, 'Vibe Kolam Astro Lele');
@@ -282,4 +288,3 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(fa
 renderProduk();
 renderGaleri();
 hitungEstimasi();
-    
