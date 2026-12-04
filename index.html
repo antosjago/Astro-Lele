@@ -103,19 +103,20 @@
                         <i class="fa-brands fa-whatsapp text-base text-white"></i>
                         <span class="hidden sm:inline">Pesan Cepat</span>
                     </button>
-                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800">
-                        <i class="fa-solid fa-bars text-xl"></i>
+                    <button id="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false" class="md:hidden">
+                        <span class="garis"><i></i><i></i><i></i></span>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-2 pb-4 space-y-2 text-sm font-semibold">
-            <a href="#katalog" class="block py-2 text-slate-300 hover:text-amber-400">Katalog &amp; Harga</a>
-            <a href="#galeri" class="block py-2 text-slate-300 hover:text-amber-400">Foto &amp; Video Kolam</a>
-            <a href="#kalkulator" class="block py-2 text-slate-300 hover:text-amber-400">Kalkulator Tebar</a>
-            <a href="#keunggulan" class="block py-2 text-slate-300 hover:text-amber-400">Keunggulan</a>
+        <!-- Mobile Menu (bubble liquid glass) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#katalog"><span class="mi"><i class="fa-solid fa-fish"></i></span><span>Katalog &amp; Harga<small>Lele konsumsi &amp; bibit</small></span></a>
+            <a href="#galeri"><span class="mi"><i class="fa-solid fa-photo-film"></i></span><span>Foto &amp; Video Kolam<small>Dokumentasi real</small></span></a>
+            <a href="#kalkulator"><span class="mi"><i class="fa-solid fa-calculator"></i></span><span>Kalkulator Tebar<small>Hitung estimasi belanja</small></span></a>
+            <a href="#keunggulan"><span class="mi"><i class="fa-solid fa-star"></i></span><span>Keunggulan<small>Kenapa Astro Lele</small></span></a>
+            <button type="button" class="menu-wa" onclick="orderDirectWA('Halo Astro Lele, saya mau tanya stok lele &amp; bibit hari ini.')"><i class="fa-brands fa-whatsapp"></i> Chat WhatsApp</button>
         </div>
     </nav>
 
