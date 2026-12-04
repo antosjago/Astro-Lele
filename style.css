@@ -642,3 +642,18 @@ footer::before { content: ''; position: absolute; top: -1px; left: 8%; right: 8%
 }
 @media (prefers-reduced-motion: reduce) { .fab-wa { transition: none; } .orbit-wrap > div { transition: none; } }
 @media (max-width: 767px) { .chip-a { top: 12px; left: 12px; } .chip-b { bottom: 12px; right: 12px; } .orbit-wrap > div .bg-amber-400 { margin-bottom: 36px; } }
+
+/* Ajakan download ringan */
+#unduh-app > div {
+    background: linear-gradient(165deg, rgba(28,26,60,.66), rgba(7,8,22,.86)) !important;
+    border-color: var(--garis) !important;
+    border-radius: 22px;
+}
+#link-download-apk {
+    background-image: linear-gradient(110deg, #f6e3b4, #d4ac66 55%, #bd9350);
+    border-radius: 999px;
+}
+@media (max-width: 767px) {
+    #unduh-app > div { padding: 16px !important; border-radius: 20px; }
+    #link-download-apk { width: 100%; }
+}
