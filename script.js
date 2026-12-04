@@ -267,10 +267,19 @@ function orderDirectWA(pesan) {
     window.open(url, '_blank');
 }
 
-document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-    document.getElementById('mobile-menu').classList.toggle('hidden');
-});
+const menuBtn = document.getElementById('mobile-menu-btn');
+const menuBox = document.getElementById('mobile-menu');
+function setMenu(buka) {
+    menuBox.classList.toggle('hidden', !buka);
+    menuBtn.classList.toggle('buka', buka);
+    menuBtn.setAttribute('aria-expanded', buka);
+}
+menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(menuBox.classList.contains('hidden')); });
+menuBox.addEventListener('click', e => { if (e.target.closest('a, button')) setMenu(false); });
+document.addEventListener('click', e => { if (!e.target.closest('nav')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); closeLightbox(); } });
 
 renderProduk();
 renderGaleri();
 hitungEstimasi();
+    
