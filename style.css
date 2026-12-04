@@ -507,3 +507,138 @@ nav { overflow: visible; }
 @media (prefers-reduced-motion: reduce) { #mobile-menu a, #mobile-menu .menu-wa { opacity: 1; transform: none; } }
 #mobile-menu { background: var(--kaca), rgba(16,13,46,.84); }
 #lightbox-modal > div { background: var(--kaca), rgba(16,14,46,.72) !important; }
+
+
+/* =============== VERSI KEREN: EFEK TAMBAHAN =============== */
+@property --sudut { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes putarSudut { to { --sudut: 360deg; } }
+
+/* ---- navbar: pil kaca melayang saat di-scroll ---- */
+nav.glass-nav {
+    top: 0; left: 0; right: 0; width: auto !important;
+    transition: top .5s cubic-bezier(.2,1.2,.4,1), left .5s cubic-bezier(.2,1.2,.4,1), right .5s cubic-bezier(.2,1.2,.4,1), border-radius .5s, background .4s, box-shadow .5s, border-color .4s;
+}
+nav.glass-nav.mengecil {
+    top: 10px; left: 10px; right: 10px; border-radius: 999px;
+    border: 1px solid rgba(233,203,138,.28) !important;
+    background: rgba(8,8,28,.62);
+    box-shadow: 0 14px 40px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12), 0 0 36px -14px rgba(124,58,237,.6);
+}
+@media (min-width: 1200px) { nav.glass-nav.mengecil { left: calc((100% - 1160px) / 2); right: calc((100% - 1160px) / 2); } }
+nav.glass-nav .max-w-6xl { max-width: 1320px !important; }
+nav.glass-nav.mengecil .h-16 { height: 56px; }
+nav.glass-nav .h-16 { transition: height .4s; }
+nav.glass-nav.mengecil #mobile-menu { left: 4px; right: 4px; }
+
+/* ---- hero: kartu video, chip melayang, tombol play berdenyut ---- */
+.orbit-wrap > div { position: relative; transition: transform .25s ease-out; will-change: transform; }
+.orbit-wrap > div::before, #produk-grid > div::before, #kalkulator > div::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 3;
+    background: conic-gradient(from var(--sudut), transparent 0 62%, rgba(246,227,180,.95) 74%, rgba(103,232,249,.95) 84%, rgba(192,132,252,.9) 92%, transparent 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: putarSudut 7s linear infinite; opacity: .75;
+}
+#produk-grid > div { position: relative; }
+#produk-grid > div::before { opacity: 0; transition: opacity .4s; }
+#produk-grid > div:hover::before { opacity: 1; }
+#kalkulator > div { position: relative; }
+#kalkulator > div::before { animation-duration: 12s; opacity: .5; }
+
+.chip {
+    position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap;
+    background: var(--kaca); background-color: rgba(14,12,40,.55); border: 1px solid var(--kaca-garis);
+    backdrop-filter: blur(14px) saturate(170%); -webkit-backdrop-filter: blur(14px) saturate(170%);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.5), 0 12px 26px -8px rgba(0,0,0,.6);
+    animation: melayang 5s ease-in-out infinite;
+}
+.chip-a { top: -14px; left: 18px; }
+.chip-b { bottom: -14px; right: 22px; animation-delay: -2.2s; color: var(--emas); }
+.titik { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.7); animation: ping 1.8s ease-out infinite; }
+@keyframes ping { to { box-shadow: 0 0 0 10px rgba(52,211,153,0); } }
+
+.orbit-wrap .bg-amber-400 { position: relative; }
+.orbit-wrap .bg-amber-400::after, #galeri-grid .shrink-0:has(.fa-play)::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(251,191,36,.8); animation: cincinPlay 1.9s ease-out infinite; pointer-events: none;
+}
+@keyframes cincinPlay { from { transform: scale(1); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+#galeri-grid .shrink-0 { position: relative; }
+
+.planet { translate: 0 calc(var(--sy, 0) * -.12px); }
+
+/* ---- ringkasan harga di hero (kartu kaca) ---- */
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.4vw, 14px); margin-top: clamp(20px, 3.5vh, 34px); max-width: 34rem; }
+.stat-row li {
+    padding: 12px 10px 11px; border-radius: 20px; text-align: center;
+    background: var(--kaca); background-color: rgba(14,12,40,.45); border: 1px solid var(--kaca-garis);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.4), 0 10px 24px -12px rgba(0,0,0,.6);
+    transition: transform .4s cubic-bezier(.3,1.6,.5,1), border-color .3s;
+}
+.stat-row li:hover { transform: translateY(-4px) scale(1.03); border-color: rgba(233,203,138,.55); }
+.stat-row b { display: block; font: 800 clamp(1.1rem, 2.6vw, 1.55rem)/1.1 'Exo 2', sans-serif; font-style: normal; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stat-row em { font-style: normal; font-size: .62em; font-weight: 700; color: var(--emas); margin-inline: 1px; }
+.stat-row i { font-style: normal; background: linear-gradient(90deg, #fff, var(--emas)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat-row span { display: block; margin-top: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .04em; color: #b8b4d6; }
+
+/* ---- sorotan cahaya di dalam kartu (PC) ---- */
+#produk-grid > div::after, #galeri-grid > div::after, #keunggulan > div > div::after, #kalkulator > div::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .35s;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), rgba(233,203,138,.17), rgba(103,232,249,.06) 45%, transparent 70%);
+}
+#produk-grid > div:hover::after, #galeri-grid > div:hover::after, #keunggulan > div > div:hover::after, #kalkulator > div:hover::after { opacity: 1; }
+#keunggulan > div > div { position: relative; }
+#keunggulan > div > div:nth-child(2) { animation-delay: .1s; }
+#keunggulan > div > div:nth-child(3) { animation-delay: .2s; }
+
+/* ---- judul, harga, tombol ---- */
+section[id] h2 { background: linear-gradient(90deg, #fff 0%, #f6e3b4 55%, #a5f3fc 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent !important; }
+#produk-grid .text-xl { background: linear-gradient(90deg, #f6e3b4, #fff, #e9cb8a, #f6e3b4); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: kilau 6s linear infinite; }
+#produk-grid button { animation: denyut 2.8s ease-out infinite; transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+#produk-grid button:hover { transform: scale(1.08); }
+#produk-grid button:active, #kalkulator button:active, .hero-teks a:active, .hero-teks button:active { transform: scale(.94); }
+@keyframes denyut { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.5); } 70%, 100% { box-shadow: 0 0 0 12px rgba(52,211,153,0); } }
+.hero-teks a, .hero-teks button, nav button.bg-emerald-600 { transition: translate .25s ease-out, transform .3s cubic-bezier(.3,1.6,.5,1), background .3s; }
+#calc-total.pop { animation: pop .45s cubic-bezier(.3,1.8,.5,1); }
+@keyframes pop { 40% { transform: scale(1.12); text-shadow: 0 0 28px rgba(233,203,138,.8); } }
+#calc-total { transform-origin: left center; display: inline-block; }
+
+.ticker { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+footer { position: relative; }
+footer::before { content: ''; position: absolute; top: -1px; left: 8%; right: 8%; height: 1px; background: linear-gradient(90deg, transparent, var(--emas), #67e8f9, var(--emas), transparent); background-size: 200% 100%; animation: garisGeser 6s linear infinite; }
+@keyframes garisGeser { to { background-position: 200% 0; } }
+
+/* ---- cahaya aurora kursor (PC) ---- */
+.kursor-cahaya {
+    position: fixed; left: 0; top: 0; width: 520px; height: 520px; border-radius: 50%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .5s; will-change: transform;
+    background: radial-gradient(circle, rgba(167,139,250,.20), rgba(103,232,249,.08) 40%, transparent 68%);
+}
+.kursor-cahaya.on { opacity: 1; }
+
+/* ---- tombol WhatsApp melayang ---- */
+.fab-wa {
+    position: fixed; right: 22px; bottom: 24px; z-index: 38; display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px 0 18px;
+    border-radius: 999px; cursor: pointer; color: #fff; font: 800 14px 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(145deg, rgba(52,211,153,.9), rgba(5,150,105,.92)); border: 1px solid rgba(255,255,255,.35);
+    box-shadow: inset 0 1.5px 1px rgba(255,255,255,.6), 0 14px 32px -8px rgba(16,185,129,.75);
+    opacity: 0; visibility: hidden; transform: translateY(30px) scale(.6);
+    transition: opacity .4s, visibility .4s, transform .6s cubic-bezier(.2,1.5,.4,1), translate .25s ease-out;
+}
+.fab-wa.tampil { opacity: 1; visibility: visible; transform: none; }
+.fab-wa i { font-size: 24px; }
+.fab-wa::after { content: ''; position: absolute; inset: -1px; border-radius: inherit; border: 2px solid rgba(52,211,153,.7); animation: cincinPlay 2.2s ease-out infinite; pointer-events: none; }
+.fab-wa:hover { transform: translateY(-3px) scale(1.05); }
+
+@media (max-width: 767px) {
+    .fab-wa { right: 14px; bottom: 92px; width: 54px; height: 54px; padding: 0; justify-content: center; }
+    .fab-wa span { display: none; }
+    .chip { font-size: 11px; padding: 6px 11px; }
+    .chip-a { left: 12px; } .chip-b { right: 14px; }
+    .stat-row { margin-top: 18px; max-width: none; }
+    .stat-row li { padding: 10px 6px 9px; border-radius: 18px; }
+    .stat-row span { font-size: 10px; letter-spacing: 0; }
+    nav.glass-nav.mengecil { background: rgba(8,8,28,.9); }
+}
+@media (prefers-reduced-motion: reduce) { .fab-wa { transition: none; } .orbit-wrap > div { transition: none; } }
+@media (max-width: 767px) { .chip-a { top: 12px; left: 12px; } .chip-b { bottom: 12px; right: 12px; } .orbit-wrap > div .bg-amber-400 { margin-bottom: 36px; } }
