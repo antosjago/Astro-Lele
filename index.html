@@ -147,10 +147,17 @@
                             Video Vibe Kolam
                         </button>
                     </div>
+                    <ul class="stat-row" aria-label="Ringkasan harga">
+                        <li><b><em>Rp </em><i data-ke="25">25</i><em>rb</em></b><span>Lele segar / kg</span></li>
+                        <li><b><em>Rp </em><i data-ke="30">30</i><em>rb</em></b><span>Bibit / 100 ekor</span></li>
+                        <li><b>06<em>–</em>21</b><span>Buka tiap hari</span></li>
+                    </ul>
                 </div>
 
                 <!-- Hero Media Card -->
                 <div class="relative orbit-wrap">
+                    <span class="chip chip-a"><i class="titik"></i>Tonton vibe kolam</span>
+                    <span class="chip chip-b"><i class="fa-solid fa-location-dot"></i>Bekasi</span>
                     <div class="rounded-2xl overflow-hidden border-2 border-slate-800 shadow-2xl bg-slate-900 aspect-video relative group cursor-pointer"
                          onclick="openHeroVideo()">
                         <img id="hero-thumb-img" src="suasana.jpg" 
@@ -307,6 +314,11 @@
         </div>
     </footer>
 
+    <!-- Tombol WhatsApp melayang -->
+    <button id="fab-wa" class="fab-wa" type="button" aria-label="Chat WhatsApp" onclick="orderDirectWA('Halo Astro Lele, saya mau tanya stok lele &amp; bibit hari ini.')">
+        <i class="fa-brands fa-whatsapp"></i><span>Chat Sekarang</span>
+    </button>
+
     <!-- Modal Lightbox Foto & Video -->
     <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
         <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 shadow-2xl" onclick="event.stopPropagation()">
@@ -324,5 +336,6 @@
 
     <!-- Animasi tampilan (terpisah dari fungsi toko) -->
     <script src="efek.js"></script>
+    <script src="efek2.js"></script>
 </body>
 </html>
