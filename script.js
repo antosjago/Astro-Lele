@@ -7,8 +7,8 @@ const FILE_MEDIA = {
     // Simpan file logo lu di folder yang sama dengan nama ini (atau ganti namanya di bawah)
     logoAstroLele: "logo-astro-lele.png",
 
-    // File aplikasi Android (.apk)
-    fileApk: "app-release.apk",
+    // File aplikasi Android (.apk) dari GitHub Releases
+    fileApk: "https://github.com/antosjago/Astro-Lele/releases/download/v1.0.0/app-release.apk",
 
     // Video & Foto Sampul Utama (Hero)
     videoUtama: "vibe-1.mp4",
